@@ -33,3 +33,9 @@ SVG での切り出しに要る PyMuPDF が AGPL-3.0 なので、アプリも AG
 コード（注釈・docstring・識別子）とコミットの文は英語、人が読む文書と説明（README、リリースとタグの文、GitHub の About 欄、`pyproject.toml` の `description`）と、利用者に見せる文字列は日本語で書く。
 
 出所：ユーザーの発言（2026-12-06）
+
+## README は入口、詳細は `docs/`
+
+`README.md` は、何であるか・なぜ作ったか・はじめかた・使い方の 3 手順までの入口にとどめる。操作の細目は `docs/usage.md`、開発の手順と構成は `docs/development.md` に書き、README からリンクする。
+
+出所：ユーザーの発言（2026-12-06）

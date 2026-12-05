@@ -1,6 +1,6 @@
 # PDF Desk
 
-PDF と画像を一つの机に並べ、ページ単位で並べ替えて書き出す Windows 用アプリ。決定の記録は `.ledger/`、使い方と構成は `README.md`。
+PDF と画像を一つの机に並べ、ページ単位で並べ替えて書き出す Windows 用アプリ。決定の記録は `.ledger/`、使い方は `docs/usage.md`、構成は `docs/development.md`。
 
 ## 走らせる
 
