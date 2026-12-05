@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PDF Desk</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<!-- Every icon, on a 16 grid, drawn with one stroke. Used as <svg class="i"><use href="#i-name"/></svg>. -->
+<svg hidden>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-turn-left" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></symbol>
+  <symbol id="i-turn-right" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.8h-2.8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5.5 2.5 2.5 5.5l3 3M2.5 5.5H10a3.5 3.5 0 0 1 0 7H6.5"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 16 16"><path d="m10.5 2.5 3 3-3 3M13.5 5.5H6a3.5 3.5 0 0 0 0 7h3.5"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 16 16"><path d="M4.5 1.5v10h10M1.5 4.5h10v10"/></symbol>
+  <symbol id="i-remove" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></symbol>
+  <symbol id="i-small" viewBox="0 0 16 16"><rect x="5" y="4.5" width="6" height="7" rx="1"/></symbol>
+  <symbol id="i-large" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M9.5 3.5 5 8l4.5 4.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="M6.5 3.5 11 8l-4.5 4.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M4.5 9.5 8 6l3.5 3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.75"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.75 5.75 0 1 1 6.4 2.5a4.6 4.6 0 0 0 7.1 7.1Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 16 16"><path d="M6.4 3.7A6 6 0 0 1 8 3.5c4 0 6.5 4.5 6.5 4.5a11 11 0 0 1-1.9 2.4M10.8 11.8A6 6 0 0 1 8 12.5C4 12.5 1.5 8 1.5 8a11 11 0 0 1 2.7-3.1M2.5 2.5l11 11"/></symbol>
+</svg>
+
+<header class="bar">
+  <button id="add" title="PDF や画像を机に載せる（Ctrl+O）"><svg class="i"><use href="#i-plus"/></svg>追加</button>
+  <div class="group" id="history" hidden>
+    <button class="icon" id="undo" title="元に戻す（Ctrl+Z）"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="icon" id="redo" title="やり直す（Ctrl+Y）"><svg class="i"><use href="#i-redo"/></svg></button>
+  </div>
+  <div class="group" id="selection" hidden>
+    <div class="sep"></div>
+    <span class="note" id="selection-count"></span>
+    <button class="icon" id="turn-left" title="左へ回す（Shift+R）"><svg class="i"><use href="#i-turn-left"/></svg></button>
+    <button class="icon" id="turn-right" title="右へ回す（R）"><svg class="i"><use href="#i-turn-right"/></svg></button>
+    <button class="icon" id="open-page" title="開いて、一部を切り出す（Enter）"><svg class="i"><use href="#i-cut"/></svg></button>
+    <button class="icon" id="remove" title="机から外す（Delete）"><svg class="i"><use href="#i-remove"/></svg></button>
+  </div>
+  <div class="grow"></div>
+  <label class="zoom" id="zoom-control" title="ページの大きさ（Ctrl+ホイール、Ctrl+＋ / −）">
+    <svg class="i"><use href="#i-small"/></svg>
+    <input type="range" id="zoom" min="96" max="320" step="4" aria-label="ページの大きさ">
+    <svg class="i"><use href="#i-large"/></svg>
+  </label>
+  <button class="icon quiet" id="theme"></button>
+</header>
+
+<main class="desk" id="desk" tabindex="-1" hidden><div class="marker" id="marker" hidden></div></main>
+
+<main class="empty" id="empty">
+  <div class="drop" id="drop" title="PDF や画像を机に載せる（Ctrl+O）"><svg class="i"><use href="#i-plus"/></svg></div>
+  <h1>PDF や画像を、ここへ</h1>
+  <p>並べ替えて、1 つの PDF に書き出せます。<br>ファイルは、この PC の外へ送られません。</p>
+  <button class="primary" id="choose" title="PDF や画像を机に載せる（Ctrl+O）">ファイルを選ぶ</button>
+</main>
+
+<!-- The foot is there on every screen: the desk's summary and actions, and every notice, in the same place. -->
+<footer class="bar foot">
+  <button class="quiet sum" id="summary" popovertarget="files" title="載せたファイルを見る・外す"></button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <button class="quiet" id="clear">机を空にする</button>
+  <button class="primary" id="export" title="PDF や画像に書き出す（Ctrl+S）">書き出す</button>
+</footer>
+
+<!-- The files on the desk: choose the pages of one, or take one off. -->
+<div class="menu files" id="files" popover><ul id="file-list"></ul></div>
+
+<!-- One page, opened: draw a region to cut out. -->
+<section class="view" id="view" tabindex="-1" hidden>
+  <header class="bar">
+    <button id="view-back" title="机へ戻る（Esc）"><svg class="i"><use href="#i-back"/></svg>机へ戻る</button>
+    <button class="icon" id="view-undo" title="このページで回したのを元に戻す（Ctrl+Z）"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="icon" id="view-redo" title="このページで回したのをやり直す（Ctrl+Y）"><svg class="i"><use href="#i-redo"/></svg></button>
+    <div class="sep"></div>
+    <span class="name" id="view-name"></span>
+    <span class="note" id="view-position"></span>
+    <button class="icon" id="view-turn-left" title="左へ回す（Shift+R）"><svg class="i"><use href="#i-turn-left"/></svg></button>
+    <button class="icon" id="view-turn-right" title="右へ回す（R）"><svg class="i"><use href="#i-turn-right"/></svg></button>
+    <div class="grow"></div>
+    <span class="note" id="view-hint"></span>
+    <label class="zoom" title="表示の大きさ（Ctrl+ホイール、Ctrl+＋ / −）">
+      <svg class="i"><use href="#i-small"/></svg>
+      <input type="range" id="view-zoom" min="100" max="400" step="5" value="100" aria-label="表示の大きさ">
+      <svg class="i"><use href="#i-large"/></svg>
+    </label>
+  </header>
+  <div class="stage" id="stage">
+    <button class="side previous" id="view-previous" title="前のページ（←）"><svg class="i"><use href="#i-back"/></svg></button>
+    <button class="side next" id="view-next" title="次のページ（→）"><svg class="i"><use href="#i-next"/></svg></button>
+    <div class="pan" id="pan">
+      <div class="sheet" id="view-sheet">
+        <img id="view-image" alt="" draggable="false">
+        <div class="figures" id="figures"></div>
+        <div class="veil" id="veil" hidden><i id="hole"></i></div>
+        <div class="region" id="region" hidden>
+          <b data-handle="nw"></b><b data-handle="ne"></b><b data-handle="sw"></b><b data-handle="se"></b>
+          <div class="cutbar">
+            <div class="seg" id="cut-format" role="radiogroup" aria-label="切り出す形式">
+              <button role="radio" value="svg" title="線や文字を、拡大しても荒れない形のまま取り出す">SVG</button>
+              <button role="radio" value="png" title="画像として取り出す（図や文字の縁がにじまない）">PNG</button>
+              <button role="radio" value="jpg" title="画像として取り出す（写真に向き、PNG より軽い）">JPG</button>
+              <button role="radio" value="pdf" title="PDF として取り出す。囲みの外は隠れるだけで、ファイルの中には残る">PDF</button>
+            </div>
+            <button class="primary" id="cut" title="囲んだ範囲を切り出す（Enter）">切り出す</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="dialog" id="export-dialog">
+  <form method="dialog" id="export-form">
+    <h2>書き出す</h2>
+    <div class="row">
+      <span class="label">形式</span>
+      <div class="seg" id="export-format" role="radiogroup" aria-label="形式">
+        <button type="button" role="radio" value="pdf" title="1 つの PDF にまとめる">PDF</button>
+        <button type="button" role="radio" value="png" title="1 ページを 1 枚の画像にする">PNG</button>
+        <button type="button" role="radio" value="jpg" title="1 ページを 1 枚の画像にする（PNG より軽い）">JPG</button>
+        <button type="button" role="radio" value="svg" title="1 ページを、拡大しても荒れない図にする">SVG</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label">ページ</span>
+      <div class="inline stack">
+        <div class="seg" id="export-scope" role="radiogroup" aria-label="ページ">
+          <button type="button" role="radio" value="all">すべて</button>
+          <button type="button" role="radio" value="selected">選んだページ</button>
+          <button type="button" role="radio" value="numbers">番号で指定</button>
+        </div>
+        <label class="field wide" id="export-numbers-field" hidden>
+          <input id="export-numbers" autocomplete="off" placeholder="例：1-3, 5, 8-" aria-label="ページ番号">
+        </label>
+      </div>
+    </div>
+    <div class="row" data-for="pdf">
+      <span class="label">分ける</span>
+      <div class="inline stack">
+        <div class="seg" id="export-split" role="radiogroup" aria-label="分ける">
+          <button type="button" role="radio" value="none">分けない</button>
+          <button type="button" role="radio" value="size">大きさで</button>
+          <button type="button" role="radio" value="count">ページ数で</button>
+        </div>
+        <label class="field unit" id="export-split-field" hidden>
+          <input id="export-split-value" inputmode="decimal" autocomplete="off" aria-label="分ける単位">
+          <span id="export-split-unit"></span>
+        </label>
+      </div>
+    </div>
+    <div class="row" data-for="pdf" id="export-fit-row">
+      <span class="label">画像のページ</span>
+      <div class="seg" id="export-fit" role="radiogroup" aria-label="画像のページ">
+        <button type="button" role="radio" value="keep" title="ページを画像と同じ大きさにする（余白なし）">画像の大きさ</button>
+        <button type="button" role="radio" value="a4" title="A4 の用紙に、余白を付けて収める">A4 に収める</button>
+      </div>
+    </div>
+    <div class="row" data-for="pdf">
+      <span class="label">パスワード</span>
+      <div class="inline">
+        <button type="button" class="switch" id="export-lock" role="switch" aria-checked="false" aria-label="パスワードを付ける"></button>
+        <label class="field grow" id="export-password-field" hidden>
+          <input type="password" id="export-password" autocomplete="new-password" placeholder="開くときのパスワード" aria-label="パスワード">
+          <button type="button" class="peek" id="export-peek"><svg class="i"><use href="#i-eye"/></svg></button>
+        </label>
+        <span class="dim" id="export-lock-note">付けない</span>
+      </div>
+    </div>
+    <p class="hint" id="export-hint"></p>
+    <div class="actions">
+      <button type="button" id="export-cancel">キャンセル</button>
+      <button type="submit" class="primary" id="export-go">保存先を選ぶ</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="unlock-dialog">
+  <form method="dialog" id="unlock-form">
+    <h2>パスワードが必要です</h2>
+    <p class="lead" id="unlock-lead"></p>
+    <label class="field wide">
+      <input type="password" id="unlock-password" autocomplete="off" placeholder="パスワード" aria-label="パスワード">
+    </label>
+    <p class="hint error" id="unlock-error"></p>
+    <div class="actions">
+      <button type="button" id="unlock-skip">載せない</button>
+      <button type="submit" class="primary">開く</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="confirm-dialog">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p class="lead" id="confirm-lead"></p>
+    <div class="actions">
+      <button type="submit" value="no" id="confirm-no">キャンセル</button>
+      <button type="submit" value="yes" class="primary" id="confirm-yes"></button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

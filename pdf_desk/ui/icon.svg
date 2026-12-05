@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- PDF Desk: two white sheets on a vermilion ground. Drawn on a 256 grid; used at 32px and up (icon-small.svg below that). -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d65a40"/>
+      <stop offset="1" stop-color="#bb3f27"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5a1708" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#ground)"/>
+  <g filter="url(#shadow)">
+    <rect x="66" y="54" width="110" height="150" rx="9" fill="#f4d3c9" transform="rotate(-9 121 129)"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(5 135 129)">
+    <rect x="80" y="54" width="110" height="150" rx="9" fill="#ffffff"/>
+    <rect x="99" y="77" width="46" height="11" rx="5.5" fill="#c9472f"/>
+    <g fill="#e4dfd8">
+      <rect x="99" y="105" width="72" height="8" rx="4"/>
+      <rect x="99" y="124" width="72" height="8" rx="4"/>
+      <rect x="99" y="143" width="72" height="8" rx="4"/>
+      <rect x="99" y="162" width="46" height="8" rx="4"/>
+    </g>
+  </g>
+</svg>

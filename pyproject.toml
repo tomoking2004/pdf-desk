@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf-desk"
+description = "PDF と画像を一つの机に並べ、ページを並べ替えて書き出す、Windows 用のデスクトップアプリ。"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+dependencies = [
+    "pillow>=12",  # Reads the image formats MuPDF does not (WebP).
+    "pymupdf>=2.2",
+    "pywebview>=6.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+build = ["pyinstaller"]
+
+[project.gui-scripts]
+pdf-desk = "pdf_desk.app:main"
+
+[tool.hatch.version]
+path = "pdf_desk/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pdf_desk"]  # The UI files (pdf_desk/ui) go with the package.
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = [".", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

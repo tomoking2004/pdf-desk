@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- PDF Desk at 24px and below: one upright sheet on the vermilion ground. Edges sit on a 16-unit grid, so they land on whole pixels at 16px. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d65a40"/>
+      <stop offset="1" stop-color="#bb3f27"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#ground)"/>
+  <rect x="64" y="48" width="128" height="160" rx="12" fill="#a9341f" transform="translate(0 6)" opacity=".45"/>
+  <rect x="64" y="48" width="128" height="160" rx="12" fill="#ffffff"/>
+  <rect x="88" y="80" width="56" height="16" rx="6" fill="#c9472f"/>
+  <rect x="88" y="120" width="80" height="12" rx="6" fill="#ddd7cf"/>
+  <rect x="88" y="152" width="80" height="12" rx="6" fill="#ddd7cf"/>
+</svg>

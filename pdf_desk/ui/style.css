@@ -1,0 +1,337 @@
+/* PDF Desk: a neutral grey-white desk, white paper on it, ink, and one vermilion for what is chosen and for the main action.
+   The page steps back; the user's paper is what is looked at.
+   Every value is defined in :root; the rules below only refer to them. The exceptions are the constants that draw
+   a shape or a structure (0, 1, 50%, 100% and the like), and the width of a media query, which cannot read them. */
+:root {
+  color-scheme: light dark;
+
+  /* Desk, paper and panels. app.py paints --desk until the page loads (keep GROUND there in step). */
+  --desk: light-dark(#f5f5f7, #1c1c1e);
+  --paper: #ffffff;
+  --panel: light-dark(#ffffff, #2c2c2e);
+  --field: light-dark(#ffffff, #1c1c1e);
+  --knob: #ffffff;
+  --chip: light-dark(var(--paper), var(--ctl-hi));   /* The face of the chosen one of several */
+
+  /* Ink: three steps */
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --ink-2: light-dark(#6e6e73, #a1a1a6);
+  --ink-3: light-dark(#7d7d82, #8a8a8f);
+
+  /* Lines and the faces of quiet controls, as veils of ink over whatever lies beneath */
+  --line: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .1));
+  --ctl: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .08));
+  --ctl-hi: light-dark(rgb(0 0 0 / .08), rgb(255 255 255 / .13));
+  --ctl-lo: light-dark(rgb(0 0 0 / .11), rgb(255 255 255 / .06));
+  --focus: light-dark(rgb(0 0 0 / .5), rgb(255 255 255 / .6));   /* The keyboard's ring: ink, not the selection's vermilion */
+  --scrim: light-dark(rgb(0 0 0 / .28), rgb(0 0 0 / .5));
+  --veil: light-dark(rgb(245 245 247 / .7), rgb(28 28 30 / .5));
+
+  /* Vermilion: the chosen pages, the main action, the region being cut */
+  --accent: light-dark(#c9472f, #e2664d);
+  --accent-hi: light-dark(#d2543b, #e87459);
+  --accent-lo: light-dark(#b93f29, #d55a42);
+  --on-accent: #ffffff;
+  --accent-soft: light-dark(rgb(201 71 47 / .12), rgb(226 102 77 / .2));
+
+  /* Shadows: soft and short, as of paper lying flat */
+  --paper-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .04), rgb(0 0 0 / .3)),
+    0 1px 2px light-dark(rgb(0 0 0 / .05), rgb(0 0 0 / .2)), 0 8px 20px light-dark(rgb(0 0 0 / .06), rgb(0 0 0 / .35));
+  --panel-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08)),
+    0 24px 64px light-dark(rgb(0 0 0 / .22), rgb(0 0 0 / .6));
+  --float-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08)),
+    0 4px 12px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .45));   /* A small bar floating on the page */
+  --knob-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 3px rgb(0 0 0 / .22);
+  --chip-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .08);
+  --paper-dim: none;         /* Becomes --paper-dimmed in the dark (see the media query below). */
+  --paper-dimmed: brightness(.9);   /* White paper, dimmed a little on a dark desk */
+
+  /* Type */
+  --sans: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  --fs-1: 12px;
+  --fs-2: 13px;
+  --fs-3: 15px;
+  --fs-4: 20px;
+  --lh: 1.5;
+  --w-bold: 600;
+  --tracking: .01em;
+
+  /* Spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 40px;
+
+  /* Shapes and sizes */
+  --hair: 1px;
+  --ring: 2.5px;
+  --ring-gap: 3px;
+  --focus-w: 2px;
+  --focus-gap: 2px;
+  --stroke: 1.5px;
+  --r-paper: 3px;
+  --r-inner: 6px;
+  --r-ctl: 8px;
+  --r-panel: 16px;
+  --r-pill: 999px;
+  --icon: 16px;
+  --ctl-h: 32px;
+  --ctl-h-lg: 40px;
+  --bar-h: 56px;
+  --foot-h: 68px;
+  --thumb: 148px;            /* Width of an upright A-series page on the desk: the slider sets it, and starts here. */
+  --drop-w: 132px;           /* The sheet drawn on the empty desk: it does not follow the slider. */
+  --sheet-ratio: 1.414;      /* Height over width of an upright A-series sheet */
+  --slot: calc(var(--thumb) * var(--sheet-ratio));   /* The longer side of a sheet on the desk: an upright one's height, a lying one's width. */
+  --badge: 20px;
+  --badge-pad: 6px;
+  --sep-h: 20px;
+  --handle: 10px;
+  --knob-size: 14px;
+  --track-h: 3px;
+  --zoom-w: 96px;
+  --switch-w: 36px;
+  --switch-h: 22px;
+  --dialog-w: 500px;
+  --dialog-top: 10vh;        /* Dialogs hang from here and grow downwards: a row that comes or goes moves nothing above it. */
+  --label-w: 96px;
+  --unit-w: 104px;           /* A field with its unit beside it */
+  --action-min-w: 96px;
+  --files-w: 340px;
+  --files-h: 50vh;
+  --menu-pad: 6px;
+  --marker-w: 3px;
+  --gutter: 72px;            /* Beside an opened page: room for the button that steps to the next one. */
+  --notice-lines: 2;
+  --hint-yield: 100;         /* How much sooner the hint of an opened page shrinks than the file's name */
+  --veil-reach: 1000vmax;    /* The veil's shadow: far enough to cover any page */
+
+  /* Motion */
+  --fast: .12s;
+  --slow: .22s;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --rise: 8px;
+  --disabled: .4;
+
+  /* Layers */
+  --z-view: 10;
+}
+
+@media (prefers-color-scheme: dark) { :root { --paper-dim: var(--paper-dimmed); } }
+/* The look follows Windows ("system") unless the user chose the other one (main.js sets data-theme when it starts).
+   Until then nothing is shown, so that a chosen look never flashes in after the other: the window's ground shows. */
+:root[data-theme="light"] { color-scheme: light; --paper-dim: none; }
+:root[data-theme="dark"] { color-scheme: dark; --paper-dim: var(--paper-dimmed); }
+:root:not([data-theme]) body { visibility: hidden; }
+
+/* --- Base --------------------------------------------------------------------------------------------------------- */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  font: var(--fs-2)/var(--lh) var(--sans); color: var(--ink); background: var(--desk);
+  display: grid; grid-template-rows: var(--bar-h) 1fr var(--foot-h); overflow: hidden;
+  user-select: none; -webkit-user-select: none; cursor: default;
+}
+body.busy, body.busy * { cursor: progress; }
+[hidden] { display: none !important; }
+.i { width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus { outline: none; }
+:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-gap); }
+.desk:focus-visible, .view:focus-visible { outline: none; }   /* The desk and the opened page take the keyboard, but they are not controls. */
+::selection { background: var(--accent-soft); }
+.desk, .menu, .dialog, .pan { scrollbar-color: var(--ctl-lo) transparent; scrollbar-width: thin; }   /* Whatever scrolls has thin bars. */
+.grow { flex: 1; }
+.dim { color: var(--ink-3); }
+
+/* --- Controls ----------------------------------------------------------------------------------------------------- */
+button {
+  font: inherit; color: inherit; border: 0; background: var(--ctl); height: var(--ctl-h); padding: 0 var(--s3);
+  border-radius: var(--r-ctl); display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  white-space: nowrap; transition: background var(--fast);
+}
+button:hover { background: var(--ctl-hi); }
+button:active { background: var(--ctl-lo); }
+button:disabled { opacity: var(--disabled); pointer-events: none; }
+button.quiet { background: none; color: var(--ink-2); }
+button.quiet:hover { background: var(--ctl); color: var(--ink); }
+button.icon { width: var(--ctl-h); padding: 0; }
+button.primary { background: var(--accent); color: var(--on-accent); font-weight: var(--w-bold); border-radius: var(--r-pill); padding: 0 var(--s5); }
+button.primary:hover { background: var(--accent-hi); }
+button.primary:active { background: var(--accent-lo); }
+
+/* One of several: the chosen one is a raised chip. */
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--ctl); border-radius: var(--r-ctl); padding: calc(var(--hair) * 2); }
+.seg button { background: none; color: var(--ink-2); border-radius: var(--r-inner); height: calc(var(--ctl-h) - var(--s1)); padding: 0 var(--s4); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-checked="true"] { background: var(--chip); color: var(--ink); font-weight: var(--w-bold); box-shadow: var(--chip-shadow); }
+
+.switch { width: var(--switch-w); height: var(--switch-h); padding: 0; border-radius: var(--r-pill); background: var(--ctl-hi); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 50%; left: calc(var(--hair) * 2); width: calc(var(--switch-h) - var(--s1)); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; background: var(--knob); box-shadow: var(--knob-shadow); transition: left var(--fast) var(--ease); }
+.switch:hover { background: var(--ctl-lo); }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { left: calc(100% - var(--switch-h) + var(--hair) * 2); }
+
+.field { height: var(--ctl-h); border-radius: var(--r-ctl); background: var(--field); box-shadow: inset 0 0 0 var(--hair) var(--ctl-lo); padding: 0 var(--s3); display: inline-flex; align-items: center; gap: var(--s2); cursor: text; }
+.field:focus-within { box-shadow: inset 0 0 0 var(--stroke) var(--accent); }
+.field input { font: inherit; color: inherit; background: none; border: 0; outline: 0; min-width: 0; flex: 1; user-select: text; -webkit-user-select: text; }
+.field input::placeholder { color: var(--ink-3); }
+.field input::-ms-reveal { display: none; }   /* The web view's own eye: the field has its own. */
+.field span { color: var(--ink-3); }
+.field.unit { width: var(--unit-w); }
+.field.unit input { text-align: right; font-variant-numeric: tabular-nums; }
+.field.wide { width: 100%; }
+.field .peek { height: calc(var(--ctl-h) - var(--s2)); width: calc(var(--ctl-h) - var(--s2)); padding: 0; margin-right: calc(var(--s1) * -1); background: none; color: var(--ink-3); border-radius: var(--r-inner); }
+.field .peek:hover { color: var(--ink); background: var(--ctl); }
+
+/* --- Bars --------------------------------------------------------------------------------------------------------- */
+.bar { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s5); min-width: 0; }
+.bar .group { display: contents; }
+.bar button { flex: none; }
+.bar .sep { width: var(--hair); height: var(--sep-h); background: var(--line); margin: 0 var(--s2); flex: none; }
+.bar .note { color: var(--ink-2); margin-right: var(--s2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .name { font-weight: var(--w-bold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-position { flex: none; }
+#view-hint { flex-shrink: var(--hint-yield); }   /* The hint gives way before the file's name, */
+@media (max-width: 960px) { #view-hint { display: none; } }   /* and leaves a narrow window, where it would be cut. */
+/* The foot lies under every screen. Its line shows only where it parts the pages from the desk's actions. */
+.foot { border-top: var(--hair) solid var(--line); }
+body:has(> .empty:not([hidden])) .foot, body:has(> .view:not([hidden])) .foot { border-top-color: transparent; }
+body:has(> .view:not([hidden])) .foot > :not(.toasts) { display: none; }
+.foot .primary { height: var(--ctl-h-lg); font-size: var(--fs-3); padding: 0 var(--s6); }
+.sum { gap: var(--s1); padding: 0 var(--s2); margin-left: calc(var(--s2) * -1); }
+.sum b { color: var(--ink); font-weight: var(--w-bold); }
+.sum span + b { margin-left: var(--s2); }
+.sum .i { margin-left: var(--s1); color: var(--ink-3); transition: rotate var(--fast) var(--ease); }
+body:has(#files:popover-open) .sum .i { rotate: 180deg; }
+.foot:has(.toast) .sum { display: none; }   /* A notice takes the summary's place while it lasts. */
+
+.zoom { display: flex; align-items: center; gap: var(--s2); color: var(--ink-3); margin-right: var(--s2); }
+.zoom input { appearance: none; width: var(--zoom-w); height: var(--knob-size); background: none; margin: 0; }
+.zoom input::-webkit-slider-runnable-track { height: var(--track-h); border-radius: var(--r-pill); background: var(--ctl-hi); }
+.zoom input::-webkit-slider-thumb { appearance: none; width: var(--knob-size); height: var(--knob-size); margin-top: calc((var(--track-h) - var(--knob-size)) / 2); border-radius: 50%; background: var(--knob); box-shadow: var(--knob-shadow); }
+
+/* --- The desk: pages in the order they will be written ------------------------------------------------------------ */
+.desk {
+  overflow-y: auto; padding: var(--s4) var(--s7) var(--s7); position: relative;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--slot), 100%), 1fr)); gap: var(--s6) var(--s5); align-content: start;
+}
+/* Every page takes the room of an upright one, and its sheet and name sit together in the middle of that room:
+   a lying page's name stays just under it, and the rows keep one height whichever way their pages are turned. */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: var(--s3); padding: var(--s2) 0 0; min-height: calc(var(--slot) + var(--s3) + var(--badge) + var(--s2)); border-radius: var(--r-ctl); animation: appear var(--slow) var(--ease); }
+.page .slot { width: var(--slot); max-width: 100%; display: grid; place-items: center; }
+/* A sheet shows a page at its displayed proportions (--a, width over height); the picture inside is turned by --r.
+   A turn takes its new shape at once; the sheet as a whole then swings into it (see desk.js). */
+.sheet {
+  width: min(100%, calc(100% * var(--a))); aspect-ratio: var(--a);
+  background: var(--paper); border-radius: var(--r-paper); box-shadow: var(--paper-shadow); filter: var(--paper-dim);
+  position: relative;
+}
+.sheet img { position: absolute; top: 50%; left: 50%; width: 100%; translate: -50% -50%; rotate: var(--r); border-radius: var(--r-paper); pointer-events: none; }
+.sheet.sideways img { width: calc(100% / var(--a)); }
+.page.on .sheet { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-gap); }
+.page.dragged { opacity: var(--disabled); }
+.cap { display: flex; align-items: center; gap: var(--s1); font-size: var(--fs-1); color: var(--ink-3); max-width: min(var(--slot), 100%); height: var(--badge); }
+.cap .n { color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: var(--badge); height: var(--badge); padding: 0 var(--badge-pad); border-radius: var(--r-pill); display: grid; place-items: center; font-weight: var(--w-bold); flex: none; }
+.page.on .cap .n { background: var(--accent); color: var(--on-accent); }
+.cap .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Where dragged pages or dropped files will land */
+.marker { position: absolute; width: var(--marker-w); border-radius: var(--r-pill); background: var(--accent); pointer-events: none; translate: -50% 0; }
+
+/* --- The empty desk ----------------------------------------------------------------------------------------------- */
+.empty { display: grid; place-content: center; justify-items: center; gap: var(--s4); text-align: center; padding: var(--s4) var(--s6); }
+.empty .drop { width: var(--drop-w); aspect-ratio: 1 / var(--sheet-ratio); border: var(--stroke) dashed var(--ink-3); border-radius: var(--r-inner); display: grid; place-items: center; color: var(--ink-3); margin-bottom: var(--s3); transition: border-color var(--fast), color var(--fast), background var(--fast); }
+.empty .drop:hover { border-color: var(--ink-2); color: var(--ink-2); }
+.empty .drop .i { width: var(--s6); height: var(--s6); }
+.empty h1 { font-size: var(--fs-4); font-weight: var(--w-bold); letter-spacing: var(--tracking); }
+.empty p { color: var(--ink-2); }
+.empty .primary { margin-top: var(--s3); height: var(--ctl-h-lg); font-size: var(--fs-3); padding: 0 var(--s6); }
+body.dropping .empty .drop { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+/* --- The menu: the files on the desk, above the summary that opens the list --------------------------------------- */
+.menu { position: fixed; inset: auto auto calc(var(--foot-h) - var(--s2)) var(--s4); margin: 0; width: var(--files-w); max-width: calc(100vw - var(--s6)); max-height: var(--files-h); overflow-y: auto; padding: var(--menu-pad); border: 0; border-radius: var(--r-ctl); background: var(--panel); color: var(--ink); box-shadow: var(--panel-shadow); }
+.menu:popover-open { animation: rise var(--fast) var(--ease); }
+.menu .item { flex: 1; min-width: 0; justify-content: flex-start; background: none; border-radius: var(--r-inner); padding: 0 var(--s2); }
+.menu .item:hover { background: var(--ctl); }
+.files ul { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.files li { display: flex; align-items: center; gap: var(--s1); }
+.files .src { overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: left; }
+.files .dim { font-size: var(--fs-1); font-variant-numeric: tabular-nums; }
+.files .icon { flex: none; color: var(--ink-3); }
+
+/* --- Dialogs ------------------------------------------------------------------------------------------------------ */
+.dialog { width: var(--dialog-w); max-width: calc(100vw - var(--s6)); max-height: calc(100vh - var(--dialog-top) - var(--s5)); overflow-y: auto; margin: var(--dialog-top) auto auto; padding: var(--s6); border: 0; border-radius: var(--r-panel); background: var(--panel); color: var(--ink); box-shadow: var(--panel-shadow); }
+.dialog[open] { animation: rise var(--slow) var(--ease); }
+.dialog::backdrop { background: var(--scrim); }
+.dialog form { display: grid; gap: var(--s4); }
+.dialog h2 { font-size: var(--fs-4); font-weight: var(--w-bold); margin-bottom: var(--s2); }
+.dialog .seg button { padding: 0 var(--s3); }
+.dialog .lead { color: var(--ink-2); overflow-wrap: anywhere; white-space: pre-line; }
+.row { display: grid; grid-template-columns: var(--label-w) 1fr; align-items: center; gap: var(--s4); min-height: var(--ctl-h); }
+.row .label { color: var(--ink-2); }
+.row .seg { justify-self: start; }
+.inline { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+/* A control with a field that belongs to it underneath; the row's label stays level with the control. */
+.inline.stack { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+.stack > .wide { align-self: stretch; width: auto; }
+.row:has(> .stack) { align-items: start; }
+.row:has(> .stack) .label { line-height: var(--ctl-h); }
+.hint { color: var(--ink-2); font-size: var(--fs-1); min-height: calc(var(--fs-1) * var(--lh)); }
+.hint.error { color: var(--accent); }
+.actions { display: flex; justify-content: flex-end; gap: var(--s2); margin-top: var(--s2); }
+.actions button { height: calc(var(--ctl-h) + var(--s1)); padding: 0 var(--s4); min-width: var(--action-min-w); }
+.actions .primary { padding: 0 var(--s5); }
+
+/* --- One page, opened --------------------------------------------------------------------------------------------- */
+.view { position: fixed; inset: 0 0 var(--foot-h); z-index: var(--z-view); background: var(--desk); display: grid; grid-template-rows: var(--bar-h) 1fr; animation: appear var(--slow) var(--ease); }
+.stage { display: grid; min-height: 0; position: relative; }
+/* The page fills the pan; shown larger, it is scrolled within it (its auto margins centre it only while it fits). */
+.pan { display: grid; padding: var(--s2) var(--gutter) var(--s5); min-width: 0; min-height: 0; overflow: hidden; touch-action: none; }
+/* A region may be started anywhere that is not a control: on the bar and on the foot as well as beside the page. */
+.view, body:has(> .view:not([hidden])) .foot { cursor: crosshair; }
+.view button, .view .zoom, .view .cutbar, .foot .toast { cursor: default; }
+.pan.zoomed { overflow: auto; }
+/* The buttons that step through the pages, at the sides the pages come from; a page shown larger passes under them. */
+.side { z-index: 1; position: absolute; top: 50%; translate: 0 -50%; width: var(--ctl-h-lg); height: var(--ctl-h-lg); padding: 0; border-radius: 50%; color: var(--ink-2); }
+.side:hover { color: var(--ink); }
+.side.previous { left: var(--s4); }
+.side.next { right: var(--s4); }
+/* The figures found on the page: a click on one makes it the region. */
+.figures i { position: absolute; border-radius: var(--r-paper); outline: var(--hair) dashed var(--accent); cursor: pointer; transition: background var(--fast); }
+.figures i:hover { background: var(--accent-soft); outline-style: solid; }
+.view .sheet { width: var(--w); height: var(--h); margin: auto; aspect-ratio: auto; }
+.view .sheet.sideways img { width: var(--h); }
+/* The veil dims the page outside the region: a hole whose shadow covers the rest, clipped to the sheet. */
+.veil { position: absolute; inset: 0; overflow: hidden; border-radius: var(--r-paper); pointer-events: none; }
+.veil i { position: absolute; box-shadow: 0 0 0 var(--veil-reach) var(--veil); }
+.region { position: absolute; outline: var(--stroke) solid var(--accent); cursor: move; }
+.region b { position: absolute; width: var(--handle); height: var(--handle); translate: -50% -50%; background: var(--paper); border: var(--stroke) solid var(--accent); border-radius: 50%; }
+.region b[data-handle="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+.region b[data-handle="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
+.region b[data-handle="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
+.region b[data-handle="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+/* The bar hangs below the region; near the bottom edge it sits above it instead. It fades in without rising:
+   its translate is what centres it. */
+.cutbar { position: absolute; left: 50%; top: calc(100% + var(--s3)); translate: -50% 0; background: var(--panel); border-radius: var(--r-pill); box-shadow: var(--float-shadow); padding: var(--s1); display: flex; align-items: center; gap: var(--s2); animation: appear var(--fast) var(--ease); }
+.region.low .cutbar { top: auto; bottom: calc(100% + var(--s3)); }
+.region.drawing .cutbar { display: none; }
+.cutbar .seg, .cutbar .seg button { border-radius: var(--r-pill); }
+.cutbar .seg button { height: calc(var(--ctl-h) - var(--s2)); padding: 0 var(--s3); font-size: var(--fs-1); }
+.cutbar .primary { height: calc(var(--ctl-h) - var(--s1)); font-size: var(--fs-1); padding: 0 var(--s4); }
+
+/* --- Notices: one sentence in the foot, where the summary is, on every screen ------------------------------------- */
+.toasts { flex: 1; min-width: 0; display: flex; align-items: center; }
+.toast { display: flex; align-items: center; gap: var(--s2); min-width: 0; animation: rise var(--slow) var(--ease); transition: opacity var(--slow); }
+.toast.leaving { opacity: 0; }
+.toast p { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--notice-lines); overflow: hidden; }
+.toast button { height: calc(var(--ctl-h) - var(--s1)); flex: none; }
+.toast .act { color: var(--accent); background: none; font-weight: var(--w-bold); padding: 0 var(--s2); }
+.toast .act:hover { background: var(--accent-soft); }
+.toast .shut { width: calc(var(--ctl-h) - var(--s1)); padding: 0; background: none; color: var(--ink-3); }
+.toast .shut:hover { background: var(--ctl); color: var(--ink); }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 var(--rise); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
