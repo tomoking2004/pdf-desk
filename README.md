@@ -27,7 +27,7 @@ PDF は読むのは簡単だが、少し手を入れようとすると急に面�
 
 `PDFDesk.exe` 一つで動く。Python もインストールも要らない。最新版は [Releases](../../releases/latest) から取れる。
 
-- **必要なもの**：Windows 10 / 11 と、WebView2 ランタイム（Windows 11 には初めから入っている）。
+- **必要なもの**：Windows 10 / 11 と、WebView2 ランタイム（Windows 11 には初めから入っている。無ければ、[Microsoft のページ](https://developer.microsoft.com/ja-jp/microsoft-edge/webview2/)の「Evergreen ブートストラップ」から入れる）。
 - **起動に数秒かかる**：起動のたびに中身を一時フォルダへ展開するため。
 - **初回の警告**：署名の無いアプリなので、Windows に「Windows によって PC が保護されました」と出ることがある。「詳細情報」→「実行」で起動できる。
 - **やめるとき**：exe を消し、exe が登録した「送る」のショートカット（`%APPDATA%\Microsoft\Windows\SendTo` の中の `PDF Desk.lnk`）と、設定とログのフォルダ（`%LOCALAPPDATA%\PDFDesk`）も消す。括弧の中の二つの場所は、エクスプローラーのアドレス欄に貼れば開く。

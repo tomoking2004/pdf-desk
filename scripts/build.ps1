@@ -19,7 +19,7 @@ if (-not $conda) {
         ForEach-Object { Join-Path $env:USERPROFILE "$_\Scripts\conda.exe" } |
         Where-Object { Test-Path $_ } | Select-Object -First 1
 }
-if (-not $conda) { throw "conda が見つかりません。Anaconda か Miniconda を入れてください。" }
+if (-not $conda) { throw "conda が見つかりません。Anaconda・Miniconda・Miniforge のどれかを入れてください。" }
 
 function Find-EnvPrefix {
     # A line of "conda env list" is the name, an asterisk on the active one, and the folder.

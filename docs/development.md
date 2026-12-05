@@ -17,7 +17,7 @@ python -m pdf_desk
 
 ## exe を作る
 
-`build.bat` をダブルクリックすると、数分で `dist\PDFDesk.exe` ができる。conda（Anaconda・Miniconda・Miniforge のどれか）が必要。conda 環境 `pdf-desk` を使い、無ければ作る。中間生成物は、リポジトリの外（`%LOCALAPPDATA%\PDFDesk\build`）に置く。
+`build.bat` をダブルクリックすると、数分で `dist\PDFDesk.exe` ができる。conda（Anaconda・Miniconda・Miniforge のどれか）が必要で、PATH と、ホームフォルダの直下の `anaconda3`・`miniconda3`・`miniforge3` から探す。conda 環境 `pdf-desk` を使い、無ければ作る。中間生成物は、リポジトリの外（`%LOCALAPPDATA%\PDFDesk\build`）に置く。
 
 ## 構成
 
